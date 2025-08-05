@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="quiz-card">
+        <div id="result-screen">
+            <h1 style="text-align: center;">Результат квиза "{{ quiz.title }}"</h1>
+            <h3>Правильных ответов: {{ score }} из {{ total }}</h3>
+        </div>
+    </div>
+</body>
+</html>

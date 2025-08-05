@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ quiz.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="quiz-card">
+        <div id="question-screen">
+            <h3>Вопрос {{ current + 1 }} из {{ total }}</h3>
+            <h2 class="title">{{ q.question }}</h2>
+            {% if q.image %}
+                <img src="{{ q.image }}" alt="Фото вопроса" class="quiz-image">
+            {% endif %}
+            <form method="post" class="table">
+                {% set letters = ['А', 'Б', 'В', 'Г'] %}
+                {% for ans in q.answers %}
+                    <button type="submit" class="button" name="answer" value="{{ loop.index0 }}">
+                        {{ letters[loop.index0] }}) {{ ans }}
+                    </button>
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+</body>
+</html>

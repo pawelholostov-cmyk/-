@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Квизы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div id="main-screen">
+        {% for quiz in quizzes %}
+        <div class="quiz-card">
+            <h1>{{ quiz.title }}</h1>
+            {% if quiz.quiz_image %}
+                <img src="{{ quiz.quiz_image }}" alt="Фото квиза" class="quiz-image">
+            {% endif %}
+            <form action="{{ url_for('start_quiz', quiz_id=loop.index0) }}" method="get">
+                <button type="submit" class="start-button">Начать</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
